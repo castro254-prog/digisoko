@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digisoko | Vendor Profile</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #fff; color: #333; }
+        
+        /* Profile Header */
+        .cover-photo { width: 100%; height: 200px; background: #2c3e50; position: relative; overflow: hidden; }
+        .cover-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+        
+        .profile-info { text-align: center; margin-top: -50px; position: relative; padding: 0 20px; }
+        .profile-img { width: 100px; height: 100px; border-radius: 50%; border: 4px solid white; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .badge { background: #e67e22; color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; }
+        
+        /* Grid for Products */
+        .stall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
+        .product-card { border: 1px solid #eee; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .product-img { width: 100%; height: 120px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 2em; }
+        .product-details { padding: 10px; }
+        .price { color: #27ae60; font-weight: bold; }
+        
+        .btn-book { width: 100%; background: #2980b9; color: white; border: none; padding: 8px; border-radius: 5px; margin-top: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="cover-photo">
+        <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80" alt="Market Background">
+    </div>
+
+    <div class="profile-info">
+        <img src="https://via.placeholder.com/150" class="profile-img" alt="Merchant">
+        <h2 style="margin: 10px 0 5px;">Bestie's Boutique <span class="badge">Verified</span></h2>
+        <p style="color: #7f8c8d; font-size: 0.9em;">📍 Toi Market, Stall A12</p>
+        <p><i>"Fresh style and quality fabrics directly to your doorstep."</i></p>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 40px;">
+
+    <h3 style="padding-left: 20px;">Available Now 🛍️</h3>
+    <div class="stall-grid" id="stall-items">
+        </div>
+
+    <script>
+        const inventory = [
+            { name: "Kente Wrap", price: "2,500", icon: "👗" },
+            { name: "Beaded Necklace", price: "800", icon: "📿" },
+            { name: "Canvas Tote", price: "1,200", icon: "👜" },
+            { name: "Designer Sandals", price: "1,500", icon: "👡" }
+        ];
+
+        const grid = document.getElementById('stall-items');
+        inventory.forEach(item => {
+            grid.innerHTML += `
+                <div class="product-card">
+                    <div class="product-img">${item.icon}</div>
+                    <div class="product-details">
+                        <div style="font-weight:bold; font-size: 0.9em;">${item.name}</div>
+                        <div class="price">KES ${item.price}</div>
+                        <button class="btn-book" onclick="bookItem('${item.name}')">BOOK ITEM</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        function bookItem(itemName) {
+            alert(`Reserved: ${itemName}! A notification has been sent to the merchant. Please head to checkout to confirm delivery.`);
+        }
+    </script>
+
+</body>
+</html>

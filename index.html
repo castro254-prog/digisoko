@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digisoko | Home</title>
+    <style>
+        /* Basic Styles to make it look like an app */
+        body { font-family: sans-serif; margin: 0; background: #f4f4f4; }
+        header { background: linear-gradient(to right, #e67e22, #2980b9); color: white; padding: 20px; text-align: center; }
+        .search-bar { width: 90%; padding: 10px; margin: -15px auto 10px; display: block; border-radius: 5px; border: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .section-title { padding: 15px; font-weight: bold; color: #333; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
+        .card { background: white; padding: 20px; text-align: center; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .card img { width: 40px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DIGISOKO</h1>
+    </header>
+
+    <input type="text" class="search-bar" placeholder="Search products or markets...">
+
+    <div class="section-title">Categories</div>
+    <div class="grid">
+        <div class="card" onclick="alert('Opening Groceries')">🍎<br>Groceries</div>
+        <div class="card" onclick="alert('Opening Artisan')">🏺<br>Artisan</div>
+        <div class="card" onclick="alert('Opening Fashion')">👗<br>Fashion</div>
+        <div class="card" onclick="alert('Opening Tech')">📱<br>Electronics</div>
+    </div>
+
+    <div class="section-title">Local Markets</div>
+    <div id="market-list" style="padding: 10px;">
+        </div>
+<script>
+    // This is our "Database" of markets
+    const markets = [
+        { name: "Toi Market", location: "Kibera" },
+        { name: "Gikomba Soko", location: "Majengo" },
+        { name: "Maasai Market", location: "CBD" }
+    ];
+
+    const marketContainer = document.getElementById('market-list');
+
+    // This loop creates the list automatically
+    markets.forEach(m => {
+        const div = document.createElement('div');
+        div.style = "background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 5px solid #e67e22;";
+        div.innerHTML = `<strong>${m.name}</strong><br><small>${m.location}</small>`;
+        marketContainer.appendChild(div);
+    });
+</script>
+
+</body>
+</html>

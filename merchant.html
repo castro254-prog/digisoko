@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digisoko | Merchant Hub</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f0f2f5; color: #333; }
+        header { background: #2c3e50; color: white; padding: 15px; text-align: center; }
+        .container { padding: 15px; }
+        
+        /* Stats Cards */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .profit { color: #27ae60; font-weight: bold; font-size: 1.2em; }
+        .loss { color: #e74c3c; font-weight: bold; }
+
+        /* Strategy Box */
+        .strategy-box { background: #fffbe6; border-left: 5px solid #f1c40f; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        
+        /* Booking List */
+        .booking-card { background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; }
+        .btn-confirm { background: #2980b9; color: white; border: none; padding: 8px 12px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Merchant Dashboard</h2>
+</header>
+
+<div class="container">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <small>Total Revenue</small><br>
+            <span class="profit">KES 12,400</span>
+        </div>
+        <div class="stat-card">
+            <small>Expenses</small><br>
+            <span class="loss">KES 4,200</span>
+        </div>
+    </div>
+
+    <div class="strategy-box">
+        <strong>💡 Digisoko Strategy:</strong>
+        <p id="strategy-text">Analyzing your sales...</p>
+    </div>
+
+    <h3>Pending Bookings 🛒</h3>
+    <div id="booking-list">
+        </div>
+</div>
+
+<script>
+    // 1. Profit/Loss Logic
+    const revenue = 12400;
+    const expenses = 4200;
+    const netProfit = revenue - expenses;
+
+    // 2. Simple AI Strategy Engine
+    const strategyElement = document.getElementById('strategy-text');
+    if (netProfit > 5000) {
+        strategyElement.innerText = "Sales are high! Consider stocking more 'Fashion' items for the weekend rush.";
+    } else {
+        strategyElement.innerText = "Traffic is low. Try offering a 10% 'Flash Sale' to customers within 2km.";
+    }
+
+    // 3. Customer Bookings Data
+    const bookings = [
+        { customer: "Aisha", item: "Kente Dress", price: "2500" },
+        { customer: "John", item: "Organic Tomatoes (5kg)", price: "800" }
+    ];
+
+    const list = document.getElementById('booking-list');
+    bookings.forEach(b => {
+        list.innerHTML += `
+            <div class="booking-card">
+                <div>
+                    <strong>${b.customer}</strong> booked <strong>${b.item}</strong><br>
+                    <small>Value: KES ${b.price}</small>
+                </div>
+                <button class="btn-confirm" onclick="alert('Confirmed!')">Accept</button>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>

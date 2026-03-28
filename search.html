@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digisoko | Discover</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f7f6; }
+        header { background: #e67e22; color: white; padding: 20px; position: sticky; top: 0; z-index: 100; }
+        
+        .search-container { padding: 15px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        #search-input { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 25px; outline: none; font-size: 16px; transition: 0.3s; }
+        #search-input:focus { border-color: #2980b9; }
+
+        .filter-tags { display: flex; gap: 10px; overflow-x: auto; padding: 10px 15px; white-space: nowrap; }
+        .tag { background: #ddd; padding: 6px 15px; border-radius: 20px; font-size: 0.85em; cursor: pointer; }
+        .tag.active { background: #2980b9; color: white; }
+
+        .results-list { padding: 15px; }
+        .result-item { background: white; padding: 12px; border-radius: 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .item-icon { font-size: 2em; background: #f0f0f0; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+        .item-info { flex: 1; }
+        .item-price { font-weight: bold; color: #27ae60; }
+        .item-market { font-size: 0.8em; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2 style="margin:0;">Discover Local Items</h2>
+</header>
+
+<div class="search-container">
+    <input type="text" id="search-input" placeholder="What are you looking for? (e.g. Shoes, Kale)" onkeyup="searchSoko()">
+</div>
+
+<div class="filter-tags">
+    <div class="tag active">All</div>
+    <div class="tag">Lowest Price</div>
+    <div class="tag">Toi Market</div>
+    <div class="tag">Gikomba</div>
+</div>
+
+<div class="results-list" id="results">
+    </div>
+
+<script>
+    // Mock Data representing products from different merchants
+    const products = [
+        { name: "Fresh Kale (Sukuma)", price: 50, market: "Toi Market", icon: "🥬", vendor: "Mama Sarah" },
+        { name: "Leather Boots", price: 3200, market: "Gikomba", icon: "🥾", vendor: "Castro's Kicks" },
+        { name: "Red Tomatoes", price: 100, market: "Toi Market", icon: "🍅", vendor: "Soko Fresh" },
+        { name: "Vintage Denim", price: 1500, market: "Gikomba", icon: "👖", vendor: "Mitumba Hub" },
+        { name: "Organic Honey", price: 850, market: "Maasai Market", icon: "🍯", vendor: "Nature Best" },
+        { name: "Charging Cable", price: 300, market: "CBD Market", icon: "🔌", vendor: "D-Tech" }
+    ];
+
+    function displayResults(data) {
+        const container = document.getElementById('results');
+        container.innerHTML = "";
+        
+        if (data.length === 0) {
+            container.innerHTML = "<p style='text-align:center; color:#999;'>No items found matching that search.</p>";
+            return;
+        }
+
+        data.forEach(item => {
+            container.innerHTML += `
+                <div class="result-item" onclick="location.href='shop.html'">
+                    <div class="item-icon">${item.icon}</div>
+                    <div class="item-info">
+                        <strong>${item.name}</strong><br>
+                        <span class="item-market">📍 ${item.market} | Sold by ${item.vendor}</span>
+                    </div>
+                    <div class="item-price">KES ${item.price}</div>
+                </div>
+            `;
+        });
+    }
+
+    function searchSoko() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        const filtered = products.filter(p => 
+            p.name.toLowerCase().includes(query) || 
+            p.market.toLowerCase().includes(query)
+        );
+        displayResults(filtered);
+    }
+
+    // Initial load
+    displayResults(products);
+</script>
+
+</body>
+</html>

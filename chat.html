@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digisoko | Chat</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #e5ddd5; display: flex; flex-direction: column; height: 100vh; }
+        header { background: #075e54; color: white; padding: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        #chat-window { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        
+        .msg { max-width: 70%; padding: 10px; border-radius: 10px; font-size: 0.95em; position: relative; }
+        .received { background: white; align-self: flex-start; border-bottom-left-radius: 0; }
+        .sent { background: #dcf8c6; align-self: flex-end; border-bottom-right-radius: 0; text-align: right; }
+        
+        .input-area { background: #f0f0f0; padding: 10px; display: flex; gap: 10px; }
+        input { flex: 1; border: none; padding: 12px; border-radius: 20px; outline: none; }
+        button { background: #075e54; color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="width:40px; height:40px; background:#ccc; border-radius:50%;"></div>
+    <div><strong>Castro (Merchant)</strong><br><small>Online</small></div>
+</header>
+
+<div id="chat-window">
+    <div class="msg received">Hello! I saw you booked the Tomatoes. Should I pick the ripe ones?</div>
+    <div class="msg sent">Yes please, and can you add some onions?</div>
+    <div class="msg received">Sure, I'll update the price in your dashboard.</div>
+</div>
+
+<div class="input-area">
+    <input type="text" id="msg-input" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById('msg-input');
+        const window = document.getElementById('chat-window');
+        
+        if (input.value.trim() !== "") {
+            const div = document.createElement('div');
+            div.className = "msg sent";
+            div.innerText = input.value;
+            window.appendChild(div);
+            
+            input.value = "";
+            window.scrollTop = window.scrollHeight; // Auto-scroll to bottom
+            
+            // Fake auto-reply from merchant
+            setTimeout(() => {
+                const reply = document.createElement('div');
+                reply.className = "msg received";
+                reply.innerText = "Received! Updating your order now.";
+                window.appendChild(reply);
+                window.scrollTop = window.scrollHeight;
+            }, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
